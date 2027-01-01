@@ -1038,6 +1038,9 @@
       <span style="font-size:.78rem;color:#718096;letter-spacing:.05em;text-transform:uppercase">Vous réservez</span><br>
       <span id="cal-selected" style="display:inline-block;margin-top:6px;background:#FFF0EA;color:#0A4B6E;font-weight:700;font-size:1.02rem;padding:8px 20px;border-radius:999px">Scan DXA Standard</span>
     </div>
+    <p id="annulation-notice" style="max-width:720px;margin:18px auto 0;text-align:center;font-size:.9rem;color:var(--gray-800);background:var(--gray-50);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;line-height:1.55">
+      En réservant, vous acceptez notre <a href="#annulation" onclick="openModal('modal-legal');var a=document.getElementById('annulation');if(a)a.scrollIntoView({block:'start'});return false;" style="color:var(--primary);text-decoration:underline;font-weight:600">politique d'annulation</a> : annulation ou modification gratuite jusqu'à 24 h avant le rendez-vous.
+    </p>
     <div id="cal-stage" style="position:relative;min-width:320px;width:100%;height:1100px;margin-top:18px">
       <div class="cal-pane" data-cal="https://calendly.com/cedrian/dxa-ig" data-name="Scan DXA Standard" style="position:absolute;inset:0;opacity:1;z-index:2;transition:opacity .2s ease"><div class="cal-loading">Chargement du calendrier…</div></div>
       <div class="cal-pane" data-cal="https://calendly.com/cedrian/packdxanutri" data-name="DXA + Bilan nutritionnel" style="position:absolute;inset:0;opacity:0;z-index:1;pointer-events:none;transition:opacity .2s ease"><div class="cal-loading">Chargement du calendrier…</div></div>
@@ -1263,11 +1266,13 @@
     <h3>Propriété intellectuelle</h3>
     <p>L'ensemble des contenus de ce site (textes, visuels, structure) sont la propriété exclusive de Cédrian Bou Assaf. Toute reproduction sans autorisation écrite préalable est interdite.</p>
 
+    <div id="annulation">
     <h3>Politique d'annulation — Conditions générales</h3>
     <p style="background:#FFF5F0;border-left:4px solid var(--accent);padding:14px 16px;border-radius:0 8px 8px 0;margin:12px 0">
-      <strong>⚠ Annulation tardive :</strong> Tout rendez-vous non annulé ou non modifié au moins <strong>24 heures à l'avance</strong> sera facturé à hauteur de <strong>50 CHF</strong>, indépendamment du motif. L'annulation doit être effectuée directement via le lien de confirmation reçu par e-mail, ou par téléphone au 079 347 94 64.
+      <strong>⚠ Annulation tardive :</strong> tout rendez-vous non annulé ou non modifié au moins <strong>24 heures à l'avance</strong>, ainsi que toute absence, sera facturé au <strong>plein tarif de la prestation réservée</strong>, indépendamment du motif. L'annulation doit être effectuée directement via le lien de confirmation reçu par e-mail, ou par téléphone au 079 347 94 64.
     </p>
     <p>En prenant rendez-vous, vous acceptez cette condition d'annulation.</p>
+    </div>
 
     <h3>Droit applicable</h3>
     <p>Le présent site est soumis au droit suisse. Tout litige relève de la compétence exclusive des tribunaux du canton de Vaud.</p>
@@ -1497,6 +1502,17 @@
       if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     });
   });
+  if (location.hash === '#annulation') openModal('modal-legal');
+  function showCancellationFromHash() {
+    if (location.hash === '#annulation') {
+      openModal('modal-legal');
+      var target = document.getElementById('annulation');
+      if (target) target.scrollIntoView({ block: 'start' });
+    }
+  }
+  showCancellationFromHash();
+  window.addEventListener('load', showCancellationFromHash);
+  window.addEventListener('hashchange', showCancellationFromHash);
 </script>
 </body>
 </html>
